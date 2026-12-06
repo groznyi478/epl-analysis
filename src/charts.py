@@ -45,3 +45,32 @@ def bar_top_teams(rows):
     ax.tick_params(axis="x", rotation=45)
     save(fig, "top_teams.png")
 
+def hist_total_goals(rows):
+    goals = total_goals_per_match(rows)
+    fig, ax = plt.subplots()
+    ax.hist(goals, bins=range(0, max(goals) + 2), align="left", edgecolor="black")
+    ax.set_title("Распределение числа голов за матч")
+    ax.set_xlabel("Голов за матч")
+    ax.set_ylabel("Число матчей")
+    save(fig, "goals_hist.png")
+
+
+def scatter_home_away(rows):
+    data = home_away_goals_by_season(rows)
+    home = [v[0] for v in data.values()]
+    away = [v[1] for v in data.values()]
+    fig, ax = plt.subplots()
+    ax.scatter(home, away)
+    ax.set_title("Голы хозяев и гостей (каждая точка это сезон)")
+    ax.set_xlabel("Голов хозяев за матч")
+    ax.set_ylabel("Голов гостей за матч")
+    save(fig, "home_vs_away.png")
+
+
+if __name__ == "__main__":
+    rows = clean_rows(load_rows())
+    line_by_season(rows)
+    bar_top_teams(rows)
+    hist_total_goals(rows)
+    scatter_home_away(rows)
+    print("Графики сохранены в charts/")
